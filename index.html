@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Form</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e9f0ff, #f7eaff);
+      color: #20243a;
+    }
+    .profile-card {
+      width: 100%;
+      max-width: 480px;
+      padding: 30px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(35, 45, 90, .12);
+    }
+    h1 { margin: 0 0 8px; text-align: center; }
+    .intro { margin: 0 0 24px; text-align: center; color: #68708a; }
+    label { display: block; margin: 15px 0 7px; font-weight: 700; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d7dbea;
+      border-radius: 9px;
+      font: inherit;
+      background: #fbfcff;
+    }
+    input:focus, textarea:focus {
+      outline: 2px solid #8ca8ff;
+      border-color: #617fff;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 13px;
+      border: 0;
+      border-radius: 9px;
+      background: #536dfe;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #4059e8; }
+    #message { margin: 15px 0 0; text-align: center; color: #18794e; }
+  </style>
+</head>
+<body>
+  <main class="profile-card">
+    <h1>Create Your Profile</h1>
+    <p class="intro">Enter your details in the form below.</p>
+
+    <form id="profileForm">
+      <label for="fullName">Full Name</label>
+      <input id="fullName" name="fullName" type="text" placeholder="Your full name" required>
+
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+      <label for="phone">Phone Number</label>
+      <input id="phone" name="phone" type="tel" placeholder="+92 300 1234567">
+
+      <label for="location">City / Location</label>
+      <input id="location" name="location" type="text" placeholder="Your city">
+
+      <label for="photo">Profile Photo</label>
+      <input id="photo" name="photo" type="file" accept="image/*">
+
+      <label for="bio">About Me</label>
+      <textarea id="bio" name="bio" placeholder="Write a short introduction..."></textarea>
+
+      <button type="submit">Create Profile</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("profileForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      document.getElementById("message").textContent =
+        "Thanks, " + name + "! Your form is ready. Connect a backend to save profile details.";
+    });
+  </script>
+</body>
+</html>
